@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MakerLoan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f3ef;color:#192a26;font:16px/1.5 system-ui,sans-serif}
+header{background:#183e34;color:#f3fff5;padding:2.5rem max(5vw,1rem)}
+header p,h1{margin:0}h1{font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.06em}header p{color:#c0e4ce}
+main{max-width:1200px;margin:auto;padding:1.5rem 1rem 3rem}nav,.filters,.actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end}
+label{display:grid;gap:.25rem}button,input,select{font:inherit;padding:.45rem .7rem;border:1px solid #779187;border-radius:6px;background:white;color:#183e34}
+button{cursor:pointer}button[aria-pressed=true],button[type=submit]{background:#183e34;color:white}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5377da;outline-offset:2px}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:1rem}
+article{border:1px solid #c7d7cd;border-radius:12px;background:#fff;padding:1rem;display:grid;align-content:start;gap:.45rem}
+article h3,article p{margin:0}small{color:#475e55}.badge{display:inline-block;background:#e4f2e7;border-radius:20px;padding:.15rem .55rem;font-weight:650;width:max-content}
+.badge[data-state=Overdue]{background:#ffe4dc;color:#8b251e}
+.badge[data-state=Reserved],.badge[data-state=Unavailable]{background:#fff0cf}
+#notice{min-height:1.5em;font-weight:650}article form{display:flex;gap:.4rem;flex-wrap:wrap;align-items:end}
+</style>
+<header><h1>MakerLoan</h1><p>University makerspace equipment desk</p></header>
+<main>
+  <nav aria-label="Demo views">
+    <button id="catalog" aria-pressed="true">Borrower catalog</button>
+    <button id="desk" aria-pressed="false">Loan desk</button>
+    <button id="overdue" aria-pressed="false">Overdue loans</button>
+  </nav>
+  <h2 id="heading">Borrower catalog</h2>
+  <div class="filters">
+    <label>Demo borrower <select id="borrower"></select></label>
+    <label>Search equipment <input id="search" type="search" placeholder="Name, ID or category"></label>
+    <label>Availability <select id="filter"><option>Any status</option><option>Available</option><option>Reserved</option><option>On loan</option><option>Overdue</option><option>Unavailable</option></select></label>
+  </div>
+  <p id="notice" role="status"></p>
+  <section id="cards" aria-labelledby="heading"></section>
+</main>
+<script src="loans.js"></script>
+<script src="ui.js"></script>
+</html>
